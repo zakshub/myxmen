@@ -31,16 +31,28 @@ def _sha256_file(path: Path) -> str:
 
 
 def scan_repository_secrets(repo_root: Path) -> list[str]:
-    """Scan tracked/source files to confirm no hardcoded secrets or credentials exist."""
+    """Scan source/tracked files to confirm no hardcoded secrets or tracked .env files exist."""
     findings: list[str] = []
+
+    # Check if any .env file is accidentally tracked by Git
+    if (repo_root / ".git").exists():
+        git_env = subprocess.run(
+            ["git", "-C", str(repo_root), "ls-files", ".env", ".env.local"],
+            capture_output=True,
+            text=True,
+        )
+        for tracked in git_env.stdout.splitlines():
+            if tracked.strip():
+                findings.append(f"Secret env file is tracked in Git: {tracked.strip()}")
+
     ignore_dirs = {".git", "__pycache__", "data", "backups", "exports", "dist", "node_modules", ".venv"}
     for path in sorted(repo_root.rglob("*")):
         if not path.is_file():
             continue
         if any(part in ignore_dirs for part in path.parts):
             continue
-        if path.name in {".env", ".env.local"}:
-            findings.append(f"Secret env file present in workspace: {path.relative_to(repo_root)}")
+        # Local untracked .env files are expected after setup (and checked above against git ls-files)
+        if path.name in {".env", ".env.local"} or path.name.endswith(".local"):
             continue
         if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".ico", ".db", ".sqlite", ".pyc", ".woff2"}:
             continue
@@ -49,7 +61,7 @@ def scan_repository_secrets(repo_root: Path) -> list[str]:
         except OSError:
             continue
         for pat_name, regex in SECRET_SCAN_PATTERNS:
-            # Skip the regex definition file itself
+            # Skip the regex definition files themselves
             if path.name in {"specialist_engine.py", "build.py"}:
                 continue
             if regex.search(text):

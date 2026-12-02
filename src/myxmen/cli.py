@@ -6,6 +6,7 @@ import argparse
 import json
 import signal
 import sys
+import threading
 from pathlib import Path
 
 from myxmen import __version__
@@ -78,7 +79,7 @@ def cmd_serve(args: argparse.Namespace) -> int:
 
     def _shutdown(signum: int, _frame: object) -> None:
         print(f"\nMYXMEN received signal {signum}; shutting down cleanly...", flush=True)
-        server.shutdown()
+        threading.Thread(target=server.shutdown, daemon=True).start()
 
     signal.signal(signal.SIGTERM, _shutdown)
     signal.signal(signal.SIGINT, _shutdown)
