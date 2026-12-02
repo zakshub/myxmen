@@ -1,12 +1,12 @@
 # Antigravity Handoff Package
 
-## Package purpose
+## Purpose
 
-This package is the starting instruction set for implementing MYXMEN. It gives Antigravity the approved project context, boundaries, expected first deliverables, and execution discipline.
+This package instructs Antigravity to complete MYXMEN as a working, tested, cross device application. It is not a planning only assignment.
 
 Repository: https://github.com/zakshub/myxmen
 
-## Read first
+## Read in this order
 
 1. [Project Foundation](../../README.md)
 2. [Vision and Mission](../01-vision-and-mission.md)
@@ -20,30 +20,29 @@ Repository: https://github.com/zakshub/myxmen
 10. [Observability and Records](../09-observability-and-records.md)
 11. [Initial Roadmap](../10-initial-roadmap.md)
 12. [Architecture Principles](../11-architecture-principles.md)
-13. [Execution Instructions](EXECUTION_INSTRUCTIONS.md)
-14. [Initial Deliverables](INITIAL_DELIVERABLES.md)
-15. [Acceptance Checklist](ACCEPTANCE_CHECKLIST.md)
+13. [Autonomous Build and Device Run Mandate](AUTONOMOUS_BUILD_AND_DEVICE_RUN.md)
+14. [Start Here Prompt](START_HERE_PROMPT.md)
+15. [Execution Instructions](EXECUTION_INSTRUCTIONS.md)
+16. [Initial Deliverables](INITIAL_DELIVERABLES.md)
+17. [Acceptance Checklist](ACCEPTANCE_CHECKLIST.md)
 
-## Handoff boundary
+## Execution mandate
 
-Antigravity is being asked to inspect, challenge, refine, and plan the foundation first. It must not jump directly into building a large agent swarm or selecting a stack without evidence.
+The autonomous build and device run mandate is the controlling assignment. It supersedes any older wording that says to stop after planning or wait for approval before implementation.
 
-The first Antigravity milestone is to produce an implementation readiness assessment and a proposed Phase 1 plan. The owner will review that plan before substantial implementation begins.
+Antigravity must proceed through requirements, architecture, implementation, testing, packaging, and handover. It should not repeatedly research settled decisions or ask the owner to reconfirm documented information.
 
-## Authority
+## Fixed authority
 
-Zak is the owner and final authority. Sirfaraz is the sole central operating commander beneath Zak. Antigravity is an implementation environment and does not gain company authority by executing tasks.
+Zak is the owner and final authority. Sirfaraz is the sole central operating commander beneath Zak. All specialists report through Sirfaraz. Antigravity is an implementation environment and does not gain company authority by executing tasks.
 
-## Expected first response from Antigravity
+## Device targets
 
-Antigravity should report:
-- Repository and documentation inspection results.
-- Contradictions, missing decisions, and risks.
-- Proposed product and system boundaries.
-- Proposed Phase 1 scope.
-- Candidate architecture options with tradeoffs, not premature commitments.
-- Task breakdown, dependencies, and acceptance criteria.
-- Time and cost assumptions where evidence exists.
-- Questions that genuinely block progress.
+- Laptop: Dell Latitude 5420 running Linux Mint.
+- Phone: Google Pixel 7 Pro running Android with Termux and Debian PRoot where appropriate.
 
-It should not ask the owner to repeat information already documented here.
+The final handover must include exact reproducible setup and run instructions for both. Actual physical device testing must be distinguished from compatibility checks and unverified manual steps.
+
+## Completion
+
+The task is complete only when the Definition of Done in the autonomous mandate is met, or a clearly evidenced external blocker is documented. A proposal, roadmap, mockup, or activity report alone is not completion.
