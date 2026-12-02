@@ -1,49 +1,53 @@
-# Initial Handoff Acceptance Checklist
+# MYXMEN Completion Acceptance Checklist
 
-The first Antigravity milestone is accepted only when the following checks pass.
+Use this checklist against the Definition of Done in `AUTONOMOUS_BUILD_AND_DEVICE_RUN.md`. The task is not complete merely because planning documents or UI mockups exist.
 
-## Repository and documentation
+## Product functionality
 
-- [ ] Repository identity and default branch confirmed.
-- [ ] All foundation documents reviewed.
-- [ ] Internal Markdown links validated.
-- [ ] No accidental dependency on ZEDCU or Project OS introduced.
-- [ ] No undocumented change to owner or commander authority.
+- [ ] Project and feature intake work.
+- [ ] Project records persist after restart.
+- [ ] Requirements, scope, assumptions, and acceptance criteria can be recorded.
+- [ ] Milestones, tasks, owners, dependencies, priorities, and statuses work.
+- [ ] Decision, approval, and risk registers work.
+- [ ] Artifacts, evidence, and activity history are traceable.
+- [ ] Sirfaraz is the sole central commander beneath Zak in the product model.
+- [ ] Specialist execution is honestly represented as real, manual, or mocked.
+- [ ] Human review, approval, pause, resume, and stop workflows work.
+- [ ] Quality review and final handover are supported.
 
-## Product definition
+## Engineering quality
 
-- [ ] Project intake and feature intake both covered.
-- [ ] Primary users and operating needs identified.
-- [ ] Phase 1 scope and exclusions explicit.
-- [ ] Success measures and acceptance criteria testable.
-- [ ] Decorative dashboard work is not mistaken for operational capability.
+- [ ] Clean setup and application startup are documented.
+- [ ] Critical automated tests pass.
+- [ ] Build and relevant static checks pass.
+- [ ] Data persists reliably.
+- [ ] Errors, empty states, and loading states are handled.
+- [ ] Responsive UI works at phone and laptop viewport sizes.
+- [ ] Secrets are excluded from the repository.
+- [ ] Backup, restore, update, and troubleshooting instructions exist.
+- [ ] Known limitations and pending integrations are disclosed.
 
-## Governance and workflow
+## Cross device operation
 
-- [ ] Zak remains ultimate authority.
-- [ ] Sirfaraz remains the sole central commander beneath Zak.
-- [ ] All specialists report through Sirfaraz.
-- [ ] Independent review is separated from execution.
-- [ ] Human approval gates are explicit.
-- [ ] Meeting records and decision confirmation are specified.
+- [ ] Linux Mint laptop instructions are exact and tested in the available environment.
+- [ ] Android Pixel 7 Pro instructions distinguish Android, Termux, and Debian PRoot commands.
+- [ ] Git clone or pull, setup, start, stop, and update steps are documented.
+- [ ] Demo data or a seed process is available.
+- [ ] Network access instructions are provided if needed.
+- [ ] Physical device tests are not claimed unless actually performed.
+- [ ] Any steps requiring manual verification on the phone are explicitly listed.
 
-## Architecture and planning
+## Delivery and evidence
 
-- [ ] Tool choices are evaluated rather than assumed.
-- [ ] Data model covers core records and relationships.
-- [ ] Security, privacy, auditability, and recovery considered.
-- [ ] Milestones have dependencies and acceptance criteria.
-- [ ] Estimates state assumptions and confidence.
-- [ ] Risks and unresolved owner decisions are documented.
+- [ ] All milestone targets are reported as complete, incomplete, or blocked.
+- [ ] Actual test commands and results are included.
+- [ ] Branch and exact commit are identified.
+- [ ] Mocked, manual, and pending capabilities are clearly labelled.
+- [ ] No unsupported completion claims remain.
+- [ ] Final handover includes run, stop, update, backup, restore, and troubleshooting instructions.
 
-## Handoff quality
+## Owner reserved decisions
 
-- [ ] All eight initial deliverables exist.
-- [ ] Recommendations are distinguished from approved policy.
-- [ ] Tests or validation checks are reported accurately.
-- [ ] Antigravity has not started broad implementation without approval.
-- [ ] A concise owner approval request is included.
+Ask Zak only for decisions involving paid services, external accounts, real world communications, personal or sensitive data, production deployment, irreversible external actions, or material legal, financial, security, or regulatory risk.
 
-## Approval
-
-Implementation may begin only after Zak explicitly approves the Phase 1 plan and any decisions identified as blockers.
+Routine reversible implementation work does not require repeated approval.
