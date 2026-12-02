@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "myxmen"
+version = "1.0.0"
+description = "MYXMEN — Standalone, Human-Governed Virtual Digital Production Company Operating System"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+myxmen = "myxmen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

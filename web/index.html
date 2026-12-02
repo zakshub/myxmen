@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MYXMEN — Standalone, human-governed virtual digital production company operating system." />
+  <meta name="theme-color" content="#141923" />
+  <title>MYXMEN — Production Command Plane</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+  <link rel="stylesheet" href="/styles/app.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="app-shell" class="app-shell">
+    <!-- Desktop Left Command Rail -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand-header">
+        <img src="/assets/icon.svg" alt="" class="brand-logo" width="36" height="36" />
+        <div>
+          <div class="brand-name">MYXMEN</div>
+          <div class="brand-sub">Production OS v1.0</div>
+        </div>
+      </div>
+
+      <div class="authority-card" aria-label="Fixed company authority">
+        <div class="authority-row">
+          <span class="auth-label">Owner</span>
+          <strong class="auth-val">Zak</strong>
+        </div>
+        <div class="authority-row">
+          <span class="auth-label">Commander</span>
+          <strong class="auth-val">Sirfaraz (Nick Fury)</strong>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="desktop-nav">
+        <button type="button" class="nav-btn active" data-route="command" id="nav-command">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span>Command Center</span>
+        </button>
+        <button type="button" class="nav-btn" data-route="projects" id="nav-projects">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span>Projects &amp; Intake</span>
+          <span class="nav-badge" id="badge-projects">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-route="approvals" id="nav-approvals">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span>Owner Approvals</span>
+          <span class="nav-badge badge-amber" id="badge-approvals">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-route="meetings" id="nav-meetings">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span>Meetings &amp; Comms</span>
+          <span class="nav-badge" id="badge-meetings">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-route="organization" id="nav-organization">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span>Org &amp; Roles (33)</span>
+        </button>
+        <button type="button" class="nav-btn" data-route="system" id="nav-system">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span>System &amp; Backups</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="sidebar-health-pill">Connecting…</div>
+        <div class="spend-pill" id="sidebar-llm-pill">LLM: Off ($0.00)</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="workspace-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <img src="/assets/icon.svg" alt="" width="28" height="28" />
+            <strong>MYXMEN</strong>
+          </div>
+          <div class="topbar-breadcrumb" id="topbar-breadcrumb">Command Center</div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="actor-switcher-wrap" for="actor-select">
+            <span class="sr-only">Active authority operator</span>
+            <select id="actor-select" class="actor-select" aria-label="Switch active operator authority">
+              <option value="zak">Zak (Owner)</option>
+              <option value="sirfaraz">Sirfaraz (Commander)</option>
+              <option value="specialist">Specialist Operator</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-primary" id="btn-quick-intake">+ New Intake</button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <div class="loading-state">Loading MYXMEN operational state…</div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Thumb-Zone Navigation (393px Pixel 7 Pro Ergonomics) -->
+    <nav class="mobile-bottom-nav" id="mobile-nav" aria-label="Mobile primary navigation">
+      <button type="button" class="mnav-btn active" data-route="command" id="mnav-command">
+        <span class="mnav-icon" aria-hidden="true">⌘</span>
+        <span class="mnav-label">Command</span>
+      </button>
+      <button type="button" class="mnav-btn" data-route="projects" id="mnav-projects">
+        <span class="mnav-icon" aria-hidden="true">▤</span>
+        <span class="mnav-label">Projects</span>
+      </button>
+      <button type="button" class="mnav-btn" data-route="approvals" id="mnav-approvals">
+        <span class="mnav-icon" aria-hidden="true">✓</span>
+        <span class="mnav-label">Approvals</span>
+        <span class="mnav-dot-badge hidden" id="mbadge-approvals"></span>
+      </button>
+      <button type="button" class="mnav-btn" data-route="meetings" id="mnav-meetings">
+        <span class="mnav-icon" aria-hidden="true">◷</span>
+        <span class="mnav-label">Meetings</span>
+      </button>
+      <button type="button" class="mnav-btn" data-route="more" id="mnav-more">
+        <span class="mnav-icon" aria-hidden="true">☰</span>
+        <span class="mnav-label">More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- PIN Authentication Lock Screen (shown only when MYXMEN_OWNER_PIN is active & locked) -->
+  <div id="pin-gate" class="pin-gate hidden" role="dialog" aria-modal="true" aria-labelledby="pin-gate-title">
+    <div class="pin-card">
+      <div class="brand-header" style="margin-bottom: 16px;">
+        <img src="/assets/icon.svg" alt="" width="40" height="40" />
+        <div>
+          <h1 id="pin-gate-title" style="font-size: 1.25rem; margin: 0;">MYXMEN Owner Lock</h1>
+          <div class="text-muted">Protected Local / LAN Session</div>
+        </div>
+      </div>
+      <p class="text-muted" style="margin-bottom: 16px;">
+        Enter your configured <code>MYXMEN_OWNER_PIN</code> to unlock the control plane.
+      </p>
+      <form id="pin-form" class="stack-md">
+        <div class="field">
+          <label for="pin-input">Owner PIN / Passphrase</label>
+          <input id="pin-input" type="password" required autocomplete="current-password" placeholder="Enter configured PIN" />
+        </div>
+        <div class="field">
+          <label for="pin-actor">Initial Operator Mode</label>
+          <select id="pin-actor">
+            <option value="zak">Zak — Owner (Ultimate Authority)</option>
+            <option value="sirfaraz">Sirfaraz — Central Commander</option>
+          </select>
+        </div>
+        <div id="pin-error" class="alert alert-danger hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full">Unlock MYXMEN</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reusable Accessible Modal Root -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Dialog</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="modal-close-btn" aria-label="Close dialog">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
