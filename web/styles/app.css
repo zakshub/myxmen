@@ -601,7 +601,7 @@ pre {
 /* Tabs */
 .tabs-bar {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   overflow-x: auto;
   padding-bottom: 6px;
   margin-bottom: 16px;
@@ -610,17 +610,23 @@ pre {
 }
 .tab-btn {
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 12px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--ink-secondary);
   font-family: inherit;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
+}
+@media (min-width: 960px) {
+  .tabs-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 }
 .tab-btn:hover { background: var(--bg-subtle); color: var(--ink-primary); }
 .tab-btn.active {

@@ -2,32 +2,67 @@
 
 ## The Autonomous Digital Production Company
 
-MYXMEN is a standalone, human-governed, AI-operated digital production company designed to receive projects or individual feature requests and carry them through a disciplined professional delivery lifecycle.
+MYXMEN is a standalone, human-governed, AI-assisted digital production company operating system designed to receive projects or individual feature requests and carry them through a disciplined professional delivery lifecycle.
 
-It is intended to operate as a coordinated organization rather than a single assistant or a loose collection of agents. Its operating model includes executive command, business and product discovery, research, planning, design, engineering, quality assurance, security, release, customer communication, documentation, and continuous improvement.
+It operates as a coordinated organization rather than a single chatbot or a loose collection of agents. Its operating model includes executive command, business and product discovery, research, planning, design, engineering, quality assurance, security, release, human collaboration, documentation, and continuous improvement.
 
-**Owner and final authority:** Zak  
-**Central operating commander:** Sirfaraz  
-**Repository status:** Foundation and operating model definition  
-**Implementation status:** Not yet implemented
+**Owner and final authority:** Zak (The One Above All)  
+**Central operating commander:** Sirfaraz (Nick Fury)  
+**Repository status:** v1.0 Working Release (Tested Local Control Plane & Responsive PWA)  
+**Runtime dependencies:** Zero external runtime packages required (`Python 3.10+` stdlib + built-in `sqlite3` WAL + Vanilla ES2022/CSS3 PWA)
 
-## Why MYXMEN exists
+---
 
-Digital projects often require many different kinds of work: understanding a problem, clarifying requirements, making decisions, coordinating specialists, designing experiences, building systems, testing outcomes, managing risks, and delivering a reliable result. These activities are frequently fragmented across tools, people, and disconnected AI assistants.
+## Quick Start
 
-MYXMEN aims to provide one observable operating environment in which these responsibilities are coordinated through explicit roles, accountable workflows, recorded decisions, verifiable work products, and human approval gates.
+### Dell Latitude 5420 (Linux Mint)
+```bash
+git clone https://github.com/zakshub/myxmen.git
+cd myxmen
+./scripts/myxmen.sh init
+./scripts/myxmen.sh seed-demo   # Optional: loads clearly marked [DEMO DATA] records
+./scripts/myxmen.sh doctor
+./scripts/myxmen.sh start       # Open http://127.0.0.1:8787
+```
 
-## Vision
+### Google Pixel 7 Pro (Android — Native Termux, Recommended)
+```bash
+# [Termux Native Shell — Bionic ARM64]
+pkg update -y && pkg install -y git python
+git clone https://github.com/zakshub/myxmen.git
+cd myxmen
+bash ./scripts/myxmen.sh init
+bash ./scripts/myxmen.sh seed-demo
+bash ./scripts/myxmen.sh doctor
+bash ./scripts/myxmen.sh start  # Open http://127.0.0.1:8787 in Android Chrome
+```
 
-Make professional digital production accessible through a coordinated, accountable, and continuously improving AI operated company, with humans retaining authority over direction, risk, and final acceptance.
+For full, environment-separated setup, stop, update, backup, restore, Debian PRoot, and safe LAN/SSH instructions:
+- **Laptop (Linux Mint):** [docs/operations/LAPTOP_LINUX_MINT.md](docs/operations/LAPTOP_LINUX_MINT.md)
+- **Phone (Pixel 7 Pro Termux & Debian PRoot):** [docs/operations/ANDROID_PIXEL7PRO_TERMUX.md](docs/operations/ANDROID_PIXEL7PRO_TERMUX.md)
+- **Backup, Restore, Export & LAN Access:** [docs/operations/BACKUP_RESTORE_AND_LAN.md](docs/operations/BACKUP_RESTORE_AND_LAN.md)
 
-## Mission
+---
 
-Turn a human idea, feature request, or project brief into a researched, planned, designed, engineered, tested, documented, and deliverable outcome through a transparent organizational workflow.
+## What Is Implemented vs. Pending (Honest Disclosure)
 
-## Core principles
+| Capability | Status | Details |
+|---|---|---|
+| Core Control Plane & SQLite WAL Persistence | **Implemented** | Project/feature intake, requirements, assumptions, discovery evidence (6 epistemic types), milestones, work items, cycle-safe dependencies, controlled 17-state status machine, versioned SHA-256 artifacts, hash-chained audit trail. |
+| Fixed Authority & Governance Guards | **Implemented** | Singleton Owner (`Zak`) & singleton Central Commander (`Sirfaraz`) enforced via SQLite partial unique indexes and domain guards; reviewer independence (`reviewer != owner`); Zak-only approvals, pause/resume/stop controls, high-risk acceptance, release execution, and closure. |
+| Specialist Workflows & Context Packaging | **Implemented** | 8 departments & 33 canonical Marvel roles registry; Sirfaraz Context Package export (JSON/Markdown); manual human-operated submission & independent review/revision cycles; retry, escalation, and blocked states. |
+| Deterministic Local Analyzers (`Beast`, `Daredevil`, `Winter Soldier`, `War Machine`, `Living Tribunal`) | **Implemented (Non-LLM)** | Real local rule-based Python analyzers inspecting live SQLite project records, explicitly badged `LOCAL ANALYZER (Non-LLM)`. |
+| Mock Timeout / Failure / Retry Drill | **Mock Harness** | Deterministic simulator explicitly badged `MOCK DRILL` for testing timeout/failure recovery workflows. |
+| Human Collaboration & Meetings | **Implemented (Local)** | Justified meeting records, explicit notes provenance (never claiming unverified summaries as transcripts), objections, Zak material decision confirmation, one-click conversion of action items into assigned work items, active Local Operational Inbox. |
+| Quality Gates A–G, Release Blockers & Handover | **Implemented** | Honest 6-state verification outcomes (`passed`/`failed`/`blocked`/`not_run`/`not_applicable`/`inconclusive`), deterministic 6-blocker release gate, rollback plan, handover dossier, portable JSON & Markdown project exports, hot SQLite backup & verified restore. |
+| External OpenAI-Compatible / Ollama LLM Adapter | **Disabled by Default (`$0.00`)** | Clean optional adapter (`MYXMEN_LLM_ENABLED=false`) requiring explicit owner `.env` configuration. |
+| WhatsApp, Microsoft Teams & Email Adapters | **Pending Stubs** | Cleanly structured adapter registry marked `PENDING — NOT CONFIGURED`. Zero external credentials or outbound sends without Zak authorization. |
 
-1. One command authority beneath the owner.
+---
+
+## Core Principles
+
+1. One command authority beneath the owner (`Zak` → `Sirfaraz`).
 2. Specialists own defined responsibilities and report through the central commander.
 3. Human authority is preserved for strategic direction, material decisions, risk acceptance, and final approval.
 4. Work must produce inspectable evidence and artifacts.
@@ -35,10 +70,12 @@ Turn a human idea, feature request, or project brief into a researched, planned,
 6. Tools are replaceable implementation choices, not the identity of the company.
 7. No agent may claim completion without evidence.
 8. Quality, security, privacy, and compliance are part of delivery, not optional final checks.
-9. Meetings with humans must have agendas, records, decisions, and follow up actions.
+9. Meetings with humans must have agendas, records, decisions, and follow-up actions.
 10. The system must be observable, auditable, and recoverable.
 
-## Documentation map
+---
+
+## Documentation Map
 
 | Document | Purpose |
 |---|---|
@@ -53,18 +90,17 @@ Turn a human idea, feature request, or project brief into a researched, planned,
 | [Observability and Records](docs/09-observability-and-records.md) | Evidence, status, decisions, and audit trail |
 | [Roadmap](docs/10-initial-roadmap.md) | Phased path from foundation to operational company |
 | [Architecture Principles](docs/11-architecture-principles.md) | Tool independent system design constraints |
-| [Antigravity Handoff](docs/ANTIGRAVITY_HANDOFF/README.md) | Initial execution package and instructions |
+| [Consolidated PRD](docs/product/PRD.md) | Consolidated v1.0 requirements & foundation contradiction audit |
+| [Architecture Decision Log](docs/architecture/DECISION_LOG.md) | Settled ADRs (runtime, data model, governance, auth, cross-device) |
+| [Implementation Plan](docs/planning/IMPLEMENTATION_PLAN.md) | Milestone 0–6 breakdown and exit criteria |
+| [Risk Register](docs/planning/RISK_REGISTER.md) | Active technical, security, governance, and cross-device risks |
+| [Laptop Runbook (Linux Mint)](docs/operations/LAPTOP_LINUX_MINT.md) | Exact Dell Latitude 5420 setup, run, stop, update, troubleshooting |
+| [Android Runbook (Pixel 7 Pro)](docs/operations/ANDROID_PIXEL7PRO_TERMUX.md) | Separated Android OS, Native Termux, and Debian PRoot guides |
+| [Backup, Restore & LAN Guide](docs/operations/BACKUP_RESTORE_AND_LAN.md) | Hot SQLite backup/restore, portable exports, SSH/LAN firewall security |
+| [Antigravity Handoff](docs/ANTIGRAVITY_HANDOFF/README.md) | Autonomous execution mandate and acceptance checklist |
 
-## Current scope
+---
 
-This repository defines MYXMEN as a new, independent system. It is not a module of ZEDCU, Project OS, or another existing project. Existing systems may later be evaluated as optional integrations, but MYXMEN must retain its own identity, governance, operating model, and implementation decisions.
+## Independence & Ownership
 
-The initial stage is documentation and planning. Antigravity is expected to inspect this foundation, identify gaps, propose a detailed implementation plan, and execute only the approved first phase.
-
-## Status
-
-The repository is an empty project being established through this foundational documentation. No software capabilities should be considered implemented until code, tests, and operational evidence exist.
-
-## Ownership
-
-Zak retains ultimate authority over the company vision, strategic direction, major scope changes, risk acceptance, and final delivery approval. Sirfaraz is the sole central operating commander responsible for coordinating the organization and its specialist roles.
+MYXMEN is a standalone system and is **not** merged into ZEDCU, Project OS, or any other repository. Zak retains ultimate authority over company vision, strategic direction, major scope changes, risk acceptance, pause/stop overrides, and final delivery acceptance. Sirfaraz (Nick Fury) is the sole central operating commander beneath Zak.
