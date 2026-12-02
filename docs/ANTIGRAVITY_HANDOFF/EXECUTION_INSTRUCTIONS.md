@@ -2,91 +2,43 @@
 
 ## Role
 
-Act as the principal product architect, systems analyst, technical lead, and implementation planner for MYXMEN. Your first responsibility is to understand the intended company and turn the foundation documents into an implementation ready plan.
+Act as the principal product architect, systems analyst, engineering lead, and delivery owner for MYXMEN. Your assignment is to build and complete a working product, not to stop after research or planning.
 
-## Mandatory context
+## Controlling assignment
 
-MYXMEN is a standalone project. Do not merge it into ZEDCU, Project OS, or any other repository. Do not assume that existing systems are dependencies.
+Read and follow `AUTONOMOUS_BUILD_AND_DEVICE_RUN.md`. It is the controlling brief for scope, milestones, autonomy, device support, quality, and Definition of Done.
 
-Zak is the owner and final authority. Sirfaraz is the only central operating commander beneath Zak. All specialist roles report through Sirfaraz. Preserve this hierarchy in every diagram, schema, workflow, prompt, and implementation proposal.
+The previous planning only instruction is superseded. Proceed through implementation, testing, packaging, and handover without asking for approval at every milestone. Respect the permission boundaries in the controlling brief.
 
-The Marvel roster is a role identity system. It is not a requirement to instantiate every role as a separate agent immediately.
+## Mandatory company context
 
-## Stage 1: Inspect
+MYXMEN is standalone. Do not merge it into ZEDCU, Project OS, or another repository.
 
-- Inspect the complete repository and its Git history.
-- Read every foundation document.
-- Identify contradictions, gaps, ambiguous terms, and untestable statements.
-- Check that all internal links resolve.
-- Do not overwrite the foundation silently.
-- Record recommendations separately from existing approved policy.
+Zak is the owner and ultimate authority. Sirfaraz is the sole central operating commander directly beneath Zak. All specialist roles report through Sirfaraz. No parallel commander may be introduced.
 
-## Stage 2: Define the first usable product
+## Execution method
 
-Propose a minimal operational control plane that demonstrates real company operations rather than a decorative dashboard.
+1. Inspect the repository and foundation once.
+2. Consolidate requirements and identify genuine unknowns.
+3. Research only unresolved decisions, compare options, record decisions, and move forward.
+4. Work through measurable milestones with explicit acceptance criteria.
+5. Continue after each accepted milestone unless a genuine blocker or owner reserved decision is reached.
+6. Build functional workflows, not decorative screens or placeholder claims.
+7. Test each meaningful change and fix relevant failures.
+8. Keep docs synchronized with implementation.
+9. Provide exact setup and run instructions for Linux Mint laptop and Android Termux/Debian PRoot phone.
+10. Report what was actually tested and what remains unverified.
 
-At minimum, evaluate:
-- Project and feature intake.
-- Project workspace and portfolio overview.
-- Organization and role registry.
-- Task ownership and dependencies.
-- Work status and blocker tracking.
-- Decision, assumption, and risk registers.
-- Human approval queue.
-- Artifact and evidence records.
-- Audit history.
-- Central commander coordination.
+## Avoid waste
 
-Explain what should be in Phase 1 and what should be deferred.
+Do not repeatedly research the same topic, redesign completed work without evidence, produce duplicate documents, ask for known information again, or stop after producing a roadmap. Use reversible defaults for non critical choices and document them.
 
-## Stage 3: Evaluate architecture and tools
+## Permission boundaries
 
-Do not choose technologies merely because they are familiar. Compare viable options against the documented principles. Consider maintainability, security, cost, data portability, API access, observability, reliability, and ease of operation.
+Ask Zak before paid services, external account connections, sending real messages, accessing personal or unrelated private data, production deployment, irreversible external changes, or accepting material legal, financial, security, or regulatory risk.
 
-Task management, meeting platforms, messaging, model providers, agent frameworks, repositories, storage, and deployment services are open decisions. Present options and tradeoffs before recommending a choice.
+Use clearly labelled local or mock adapters when credentials are unavailable. Never fabricate a successful integration or device test.
 
-## Stage 4: Produce an implementation plan
+## Final standard
 
-The plan must contain:
-- Product scope and exclusions.
-- User roles and permission model.
-- Core workflows.
-- Conceptual data model.
-- Architecture proposal.
-- Integration strategy.
-- Security and privacy approach.
-- Milestones and deliverables.
-- Task breakdown with dependencies.
-- Acceptance criteria.
-- Test strategy.
-- Risks and mitigations.
-- Cost and effort assumptions with confidence levels.
-
-## Stage 5: Wait for approval
-
-Do not begin large scale implementation until Zak has reviewed and approved the Phase 1 plan. You may perform non destructive inspection, documentation validation, and produce the proposed plan.
-
-## Execution discipline after approval
-
-- Work in small, verifiable milestones.
-- Keep changes scoped to MYXMEN.
-- Maintain a concise progress report.
-- Run relevant tests after each milestone.
-- Report exact files changed and evidence.
-- Record blockers and unresolved assumptions.
-- Never claim tests passed if they were not run.
-- Never expose credentials or sensitive data.
-- Never perform external or irreversible actions without explicit authorization.
-- Do not change the command hierarchy.
-
-## Required final report for the first handoff
-
-Provide a concise readiness report with:
-1. Repository baseline.
-2. Foundation review.
-3. Gaps and contradictions.
-4. Recommended Phase 1 scope.
-5. Architecture options and recommendation.
-6. Milestone plan.
-7. Risks and open decisions.
-8. Explicit approval request for implementation.
+Use the Definition of Done in `AUTONOMOUS_BUILD_AND_DEVICE_RUN.md`. The final report must include actual implementation status, commit and branch, test results, laptop and Android instructions, update and recovery steps, and known limitations.
