@@ -1,63 +1,52 @@
-# START HERE: MYXMEN Antigravity Assignment
+# START HERE: MYXMEN Full Execution Assignment
 
-You are being assigned to MYXMEN, a new and independent project in this repository:
+You are assigned to build and complete MYXMEN in this repository:
 
 https://github.com/zakshub/myxmen
 
-Your task is to take the existing foundation documents and prepare MYXMEN for its first implementation phase.
+Read the root README and all foundation documents, then read and follow:
 
-## First, understand the company
+`docs/ANTIGRAVITY_HANDOFF/AUTONOMOUS_BUILD_AND_DEVICE_RUN.md`
 
-Read the root README and every document linked from it, especially the complete folder:
+That mandate is the controlling execution brief. It replaces any earlier instruction that told you to stop after planning and wait for approval before implementation. You are authorized to continue through implementation, testing, packaging, and handover, subject to the permission boundaries in that mandate.
 
-`docs/ANTIGRAVITY_HANDOFF/`
-
-MYXMEN is intended to operate as a professional virtual digital production company. It must accept either a whole project or an individual feature request and coordinate the work required to research, define, plan, design, engineer, test, release, and hand over the outcome.
-
-This is a standalone system. Do not merge it with ZEDCU, Project OS, or any other existing project.
-
-## Authority model: preserve exactly
+## Fixed company structure
 
 - Zak is the owner and ultimate authority.
 - Sirfaraz is the sole central operating commander directly beneath Zak.
-- Every specialist reports through Sirfaraz.
-- No second commander, parallel executive authority, or department level command hierarchy may be introduced.
-- The Living Tribunal is an independent governance reviewer, not a commander.
-- Captain America coordinates project delivery, not company command.
+- All specialists report through Sirfaraz.
+- MYXMEN is independent. Do not merge it into ZEDCU or Project OS.
 
-## What you must do first
+## The actual outcome required
 
-1. Inspect the repository, its files, and Git history.
-2. Review all foundation documents and validate internal links.
-3. Identify contradictions, missing decisions, overlapping responsibilities, and implementation risks.
-4. Define a realistic Phase 1 product scope and explicit exclusions.
-5. Compare architecture and tooling options. Do not assume a technology stack or choose platforms before evaluating the requirements.
-6. Produce the eight deliverables listed in `docs/ANTIGRAVITY_HANDOFF/INITIAL_DELIVERABLES.md`.
-7. Provide a concise report using `docs/ANTIGRAVITY_HANDOFF/ACCEPTANCE_CHECKLIST.md`.
+Build a working, maintainable MYXMEN application, not just research, plans, mockups, or a decorative dashboard.
 
-## Important boundaries
+It must support the core project and feature delivery lifecycle, maintain persistent records, enforce authority boundaries, expose real operational status, and provide useful human review and approval workflows.
 
-- Do not implement the entire company or instantiate every Marvel role as a separate agent.
-- Do not build a decorative dashboard without the operational records and workflows behind it.
-- Do not select task tracking, meeting, messaging, model, agent, database, or cloud platforms by assumption.
-- Do not perform irreversible external actions.
-- Do not access or expose personal accounts, credentials, or sensitive data without explicit authorization.
-- Do not silently rewrite approved foundation policy.
-- Distinguish recommendations from approved decisions.
-- Do not begin broad implementation until Zak explicitly approves the Phase 1 plan.
+## Execution rules
 
-## Required first response
+- Research a question once, make a documented decision, and move to implementation.
+- Do not repeatedly investigate or rebuild the same thing without new evidence.
+- Use measurable milestone targets and acceptance criteria.
+- Make reversible implementation decisions independently and record them.
+- Do not stop at every milestone to ask permission.
+- Ask Zak only for genuinely owner reserved, costly, external, sensitive, irreversible, or blocking decisions.
+- Do not claim mocked capabilities are real integrations or autonomous agent execution.
+- Test what you build and report actual results.
 
-Return a readiness assessment containing:
-1. Repository baseline.
-2. Foundation review.
-3. Gaps and contradictions.
-4. Recommended Phase 1 scope.
-5. Architecture and tool options with tradeoffs.
-6. Milestones, dependencies, and acceptance criteria.
-7. Risks and owner decisions.
-8. The exact approval needed to begin implementation.
+## Device requirement
 
-Do not ask questions whose answers are already present in the repository. Ask only questions that genuinely block a safe and accurate plan.
+The finished application must be pullable from GitHub and runnable on:
 
-Your first milestone is complete when the planning deliverables are committed, validated, and presented for owner review.
+1. Laptop: Dell Latitude 5420 running Linux Mint.
+2. Phone: Google Pixel 7 Pro running Android, using Termux and Debian PRoot where appropriate.
+
+Deliver exact setup, clone or pull, start, stop, update, backup, restore, and troubleshooting instructions for both environments. Keep commands separated by their actual execution environment. Do not assume Docker is available on Android. Prefer a responsive web application or PWA if that is the most reliable way to support both devices, but justify the architecture and prove compatibility.
+
+Do not claim physical device verification unless you actually performed it. If the phone is not accessible to you, complete the strongest feasible compatibility checks and clearly state the manual verification steps for Zak.
+
+## Start now
+
+Inspect the repository, consolidate the requirements, establish the milestone plan, and proceed through implementation. Use the mandate's Definition of Done as the completion standard.
+
+Do not return only a proposal. Complete the work, test it, document it, and provide the final handover report.
